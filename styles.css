@@ -1,0 +1,181 @@
+/* --- 颜色变量定义 --- */
+:root {
+    --deep-space-blue: #001F3F; /* 主色 1：背景深蓝 */
+    --corporate-blue: #007BFF;  /* 主色 2：按钮蓝 */
+    --electric-cyan: #00FFFF;   /* 辅助色：科技感高亮 */
+    --pure-white: #FFFFFF;
+    --space-gray: #AAAAAA;
+    --black: #000000;
+}
+
+/* --- 全局样式 --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--deep-space-blue); /* 使用深空蓝作为主背景 */
+    color: var(--pure-white);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- 头部导航样式 --- */
+.header {
+    background-color: rgba(0, 0, 0, 0.4); /* 半透明黑背景 */
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(5px); /* 磨砂玻璃效果 */
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--electric-cyan); /* Logo使用电光青 */
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav a {
+    color: var(--pure-white);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: var(--electric-cyan);
+}
+
+/* --- CTA 按钮样式 --- */
+.cta-button {
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.primary-cta {
+    background-color: var(--corporate-blue);
+    color: var(--pure-white);
+    margin-left: 30px;
+}
+
+.primary-cta.glow {
+    /* 核心科技感发光效果 */
+    box-shadow: 0 0 15px var(--electric-cyan); 
+}
+
+.primary-cta:hover {
+    background-color: var(--electric-cyan);
+    color: var(--black);
+    box-shadow: 0 0 25px var(--electric-cyan);
+}
+
+/* --- Hero Section 样式 --- */
+.hero {
+    background: url('path/to/futuristic-background.jpg') no-repeat center center/cover; /* 替换为科技感背景图 */
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 叠加一层深色半透明遮罩 */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 50px 0;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--electric-cyan);
+}
+
+/* --- 解决方案区块 --- */
+.solutions-section {
+    padding: 60px 0;
+    background-color: var(--black); /* 切换到纯黑背景，增加层次感 */
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--pure-white);
+    position: relative;
+}
+
+/* 标题下划线科技感效果 */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--electric-cyan);
+    margin: 10px auto 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--deep-space-blue);
+    padding: 30px;
+    border-radius: 8px;
+    transition: transform 0.3s, border-color 0.3s;
+    border: 1px solid var(--deep-space-blue); 
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--electric-cyan); /* 鼠标悬停边框高亮 */
+    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+}
+
+.service-card .icon {
+    font-size: 2.5rem;
+    color: var(--electric-cyan);
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* --- 页脚样式 --- */
+.footer {
+    background-color: var(--deep-space-blue);
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(0, 255, 255, 0.1);
+}
